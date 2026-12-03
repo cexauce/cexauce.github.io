@@ -49,7 +49,10 @@ I also worked as a Software Engineer for several years in image processing, embe
 
 I did a master's in [AI, Data Science and Machine Learning](https://www.hh.se/english/education/programmes/masters-programme-in-information-technology---data-science-ai-and-machine-learning.html) at Halmstad University (Sweden) and a master's in [Electronics and Telecommunications](https://www.ensil-ensci.unilim.fr/formations/cycle-ingenieur-en-alternance/elt-electronique-et-telecommunications/) at ENSIL (Limoges, France).
 
-
+<!-- Plain <img> rather than figure.liquid: the responsive WebP copies it would serve are static, which drops the animation. -->
+<div style="clear: both; margin: 2rem 0 1.5rem">
+  <img src="{{ '/assets/img/avdiffse_demo.gif' | relative_url }}" alt="AVDiffSE demo: a silent lip video and a noisy speech spectrogram go into the model, and reverse diffusion turns Gaussian noise into a clean speech estimate over 30 steps" style="display: block; width: 100%" loading="lazy">
+</div>
 
 <h2 style="clear: both">publications</h2>
 
