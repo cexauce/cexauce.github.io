@@ -1,7 +1,7 @@
 # this file contains the social media links and usernames of the author
 # the socials will be displayed in the order they are defined here
 # for more information, please refer to the documentation of jekyll-socials plugin: https://github.com/george-gca/jekyll-socials
-# custom entries (logo/title/url) are used so the hover text reads "CV", "Medium" and "LinkedIn"
+# custom entries (logo/title/url) are used so the hover text reads "CV", "GitHub", "Medium" and "LinkedIn"
 # instead of the plugin's default "Cv pdf", "Medium username" and "Linkedin username"
 cv:
   logo: ai ai-cv
@@ -10,6 +10,10 @@ cv:
 email: colombeexauce@gmail.com # your email address
 #inspirehep_id: 1010907 # Inspire HEP author ID
 #rss_icon: true # comment this line to hide the RSS icon
+github:
+  logo: fa-brands fa-github
+  title: GitHub
+  url: https://github.com/cexauce
 medium:
   logo: fa-brands fa-medium
   title: Medium
