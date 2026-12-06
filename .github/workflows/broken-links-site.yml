@@ -34,7 +34,7 @@ jobs:
           sudo apt-get update && sudo apt-get install -y imagemagick
           pip3 install --upgrade jupyter
           export JEKYLL_ENV=production
-          bundle exec jekyll build
+          bundle exec jekyll build --config _config.yml,_config.production.yml # check the site that is actually deployed
       - name: Purge unused CSS 🧹
         run: |
           npm install -g purgecss
