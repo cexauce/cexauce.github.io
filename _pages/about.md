@@ -6,7 +6,7 @@ subtitle: <a href='https://www.inria.fr/'>Inria</a>
 
 profile:
   align: right
-  image: prof_pic_round.png # circular cut-out with transparent corners
+  image: vosges_round.png # circular cut-out of vosges.jpg with transparent corners
   image_circular: true # crops the image to make it circular
 
 
@@ -28,6 +28,23 @@ latest_posts:
   /* One-page site: drop the "about" menu link and show the theme toggle on every screen size. */
   #navbar .nav-item, #navbar .navbar-toggler { display: none; }
   #navbar .navbar-nav { flex-direction: row; justify-content: flex-end; width: 100%; }
+
+  /* No footer: the copyright line is hard-coded in the theme's footer include. */
+  footer[role="contentinfo"] { display: none; }
+
+  /* Font Awesome 7's Medium glyph renders as a clipped "Me" square; draw Medium's mark instead,
+     masked so it keeps the theme's icon colour, hover colour and dark mode. */
+  .contact-icons .fa-medium::before {
+    content: "";
+    display: inline-block;
+    width: 1.25em;
+    height: 1em;
+    vertical-align: -0.125em;
+    background-color: var(--global-text-color);
+    -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M13.54 12a6.8 6.8 0 0 1-6.77 6.82A6.8 6.8 0 0 1 0 12a6.8 6.8 0 0 1 6.77-6.82A6.8 6.8 0 0 1 13.54 12zm7.42 0c0 3.54-1.51 6.42-3.38 6.42-1.87 0-3.39-2.88-3.39-6.42s1.52-6.42 3.39-6.42 3.38 2.88 3.38 6.42M24 12c0 3.17-.53 5.75-1.19 5.75-.66 0-1.19-2.58-1.19-5.75s.53-5.75 1.19-5.75C23.47 6.25 24 8.83 24 12z'/%3E%3C/svg%3E") center / contain no-repeat;
+    mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M13.54 12a6.8 6.8 0 0 1-6.77 6.82A6.8 6.8 0 0 1 0 12a6.8 6.8 0 0 1 6.77-6.82A6.8 6.8 0 0 1 13.54 12zm7.42 0c0 3.54-1.51 6.42-3.38 6.42-1.87 0-3.39-2.88-3.39-6.42s1.52-6.42 3.39-6.42 3.38 2.88 3.38 6.42M24 12c0 3.17-.53 5.75-1.19 5.75-.66 0-1.19-2.58-1.19-5.75s.53-5.75 1.19-5.75C23.47 6.25 24 8.83 24 12z'/%3E%3C/svg%3E") center / contain no-repeat;
+  }
+  .contact-icons a:hover .fa-medium::before { background-color: var(--global-theme-color); }
 
   /* Publication miniature on the left, details on the right. */
   @media (min-width: 576px) {
