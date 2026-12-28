@@ -46,19 +46,22 @@ latest_posts:
   }
   .contact-icons a:hover .fa-medium::before { background-color: var(--global-theme-color); }
 
-  /* Play buttons under the two spectrograms of the AVSE GIF; left offsets and width match the spectrograms' position in the GIF. */
-  .avse-audio { position: relative; height: 2.25rem; margin-top: 0.25rem; }
+  /* Round play buttons centred under the two spectrograms of the AVSE GIF; left offsets are the spectrograms' centres in the GIF. */
+  .avse-audio { position: relative; height: 2.75rem; margin-top: 0.5rem; }
   .avse-play {
     position: absolute;
-    width: 36%;
-    padding: 0.3rem 0;
+    transform: translateX(-50%);
+    width: 2.5rem;
+    height: 2.5rem;
+    padding: 0;
     font-size: 0.9rem;
     color: var(--global-text-color);
     background: transparent;
     border: 1px solid var(--global-text-color);
-    border-radius: 0.25rem;
+    border-radius: 50%;
     cursor: pointer;
   }
+  .avse-play .fa-play { margin-left: 0.15em; } /* optical centring of the triangle */
   .avse-play:hover, .avse-play.playing { color: var(--global-theme-color); border-color: var(--global-theme-color); }
 
   /* Publication miniature on the left, details on the right. */
@@ -113,8 +116,8 @@ I did a master's in [AI, Data Science and Machine Learning](https://www.hh.se/en
 <div style="clear: both; margin: 2rem 0 1.5rem">
   <img src="{{ '/assets/img/avdiffse_demo.gif' | relative_url }}" alt="AVDiffSE demo: a silent lip video and a noisy speech spectrogram go into the model, and reverse diffusion turns Gaussian noise into a clean speech estimate over 30 steps" style="display: block; width: 100%" loading="lazy">
   <div class="avse-audio">
-    <button type="button" class="avse-play" style="left: 2.4%" data-src="{{ '/assets/audio/noisy_input.wav' | relative_url }}" aria-label="Play noisy audio input"><i class="fa-solid fa-play"></i> Noisy input</button>
-    <button type="button" class="avse-play" style="left: 61.6%" data-src="{{ '/assets/audio/clean_speech_estimate.wav' | relative_url }}" aria-label="Play clean speech estimate"><i class="fa-solid fa-play"></i> Clean speech</button>
+    <button type="button" class="avse-play" style="left: 20.4%" data-src="{{ '/assets/audio/noisy_input.wav' | relative_url }}" aria-label="Play noisy audio input" title="Noisy audio input"><i class="fa-solid fa-play"></i></button>
+    <button type="button" class="avse-play" style="left: 79.6%" data-src="{{ '/assets/audio/clean_speech_estimate.wav' | relative_url }}" aria-label="Play clean speech estimate" title="Clean speech estimate"><i class="fa-solid fa-play"></i></button>
   </div>
 </div>
 
