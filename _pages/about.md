@@ -46,6 +46,21 @@ latest_posts:
   }
   .contact-icons a:hover .fa-medium::before { background-color: var(--global-theme-color); }
 
+  /* Play buttons under the two spectrograms of the AVSE GIF; left offsets and width match the spectrograms' position in the GIF. */
+  .avse-audio { position: relative; height: 2.25rem; margin-top: 0.25rem; }
+  .avse-play {
+    position: absolute;
+    width: 36%;
+    padding: 0.3rem 0;
+    font-size: 0.9rem;
+    color: var(--global-text-color);
+    background: transparent;
+    border: 1px solid var(--global-text-color);
+    border-radius: 0.25rem;
+    cursor: pointer;
+  }
+  .avse-play:hover, .avse-play.playing { color: var(--global-theme-color); border-color: var(--global-theme-color); }
+
   /* Publication miniature on the left, details on the right. */
   @media (min-width: 576px) {
     .publications .abbr { flex: 0 0 33.33%; max-width: 33.33%; }
@@ -55,6 +70,34 @@ latest_posts:
 
 <script>
   document.getElementById("navbarNav").classList.add("show");
+
+  // One sample plays at a time: starting one pauses the other, and each button toggles play/pause.
+  document.addEventListener("DOMContentLoaded", function () {
+    const buttons = document.querySelectorAll(".avse-play");
+    buttons.forEach(function (button) {
+      const audio = new Audio(button.dataset.src);
+      const icon = button.querySelector("i");
+      button.audio = audio;
+      audio.addEventListener("play", function () {
+        buttons.forEach(function (other) {
+          if (other !== button) other.audio.pause();
+        });
+        button.classList.add("playing");
+        icon.className = "fa-solid fa-pause";
+      });
+      audio.addEventListener("pause", function () {
+        button.classList.remove("playing");
+        icon.className = "fa-solid fa-play";
+      });
+      audio.addEventListener("ended", function () {
+        audio.currentTime = 0;
+      });
+      button.addEventListener("click", function () {
+        if (audio.paused) audio.play();
+        else audio.pause();
+      });
+    });
+  });
 </script>
 
 I am an AI Research Engineer at Inria, within the [Multispeech](https://team.inria.fr/multispeech/home/) team. 
@@ -69,6 +112,10 @@ I did a master's in [AI, Data Science and Machine Learning](https://www.hh.se/en
 <!-- Plain <img> rather than figure.liquid: the responsive WebP copies it would serve are static, which drops the animation. -->
 <div style="clear: both; margin: 2rem 0 1.5rem">
   <img src="{{ '/assets/img/avdiffse_demo.gif' | relative_url }}" alt="AVDiffSE demo: a silent lip video and a noisy speech spectrogram go into the model, and reverse diffusion turns Gaussian noise into a clean speech estimate over 30 steps" style="display: block; width: 100%" loading="lazy">
+  <div class="avse-audio">
+    <button type="button" class="avse-play" style="left: 2.4%" data-src="{{ '/assets/audio/noisy_input.wav' | relative_url }}" aria-label="Play noisy audio input"><i class="fa-solid fa-play"></i> Noisy input</button>
+    <button type="button" class="avse-play" style="left: 61.6%" data-src="{{ '/assets/audio/clean_speech_estimate.wav' | relative_url }}" aria-label="Play clean speech estimate"><i class="fa-solid fa-play"></i> Clean speech</button>
+  </div>
 </div>
 
 <h2 style="clear: both">publications</h2>
